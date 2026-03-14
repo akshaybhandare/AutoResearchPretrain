@@ -333,7 +333,11 @@ class GPT(nn.Module):
             x0_params = [self.x0_lambdas]
             optimizer = torch.optim.AdamW(
                 [
-                    dict(params=lm_head_params, lr=unembedding_lr, weight_decay=0.0),
+                    dict(
+                        params=lm_head_params,
+                        lr=unembedding_lr * 1.25,
+                        weight_decay=0.0,
+                    ),
                     dict(
                         params=embedding_params,
                         lr=embedding_lr * 1.2,
