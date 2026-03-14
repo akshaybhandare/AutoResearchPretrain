@@ -648,7 +648,7 @@ DEVICE_BATCH_SIZE = 128  # per-device batch size (reduce if OOM)
 if IS_COMPAT_MODE:
     WINDOW_PATTERN = "L"
     TOTAL_BATCH_SIZE = 2**10
-    EMBEDDING_LR = 0.05
+    EMBEDDING_LR = 0.03
     MATRIX_LR = 0.005
     SCALAR_LR = 0.05
     WEIGHT_DECAY = 0.0
