@@ -336,7 +336,7 @@ class GPT(nn.Module):
                     dict(params=lm_head_params, lr=unembedding_lr, weight_decay=0.0),
                     dict(
                         params=embedding_params,
-                        lr=embedding_lr,
+                        lr=embedding_lr * 1.2,
                         betas=(0.9, 0.95),
                         weight_decay=0.0,
                     ),
