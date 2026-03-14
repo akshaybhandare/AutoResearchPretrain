@@ -346,7 +346,11 @@ class GPT(nn.Module):
                     ),
                     dict(params=resid_params, lr=scalar_lr * 0.01, weight_decay=0.0),
                     dict(params=x0_params, lr=scalar_lr, weight_decay=0.0),
-                    dict(params=matrix_params, lr=matrix_lr, weight_decay=weight_decay),
+                    dict(
+                        params=matrix_params,
+                        lr=matrix_lr * 1.1,
+                        weight_decay=weight_decay,
+                    ),
                 ],
                 betas=adam_betas,
             )
