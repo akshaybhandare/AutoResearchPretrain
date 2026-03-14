@@ -326,11 +326,20 @@ class GPT(nn.Module):
         scalar_lr=0.5,
     ):
         if IS_COMPAT_MODE:
+            matrix_params = list(self.transformer.h.parameters())
+            embedding_params = list(self.transformer.wte.parameters())
+            lm_head_params = list(self.lm_head.parameters())
+            resid_params = [self.resid_lambdas]
+            x0_params = [self.x0_lambdas]
             optimizer = torch.optim.AdamW(
-                self.parameters(),
-                lr=matrix_lr,
+                [
+                    dict(params=lm_head_params, lr=unembedding_lr, weight_decay=0.0),
+                    dict(params=embedding_params, lr=embedding_lr, weight_decay=0.0),
+                    dict(params=resid_params, lr=scalar_lr * 0.01, weight_decay=0.0),
+                    dict(params=x0_params, lr=scalar_lr, weight_decay=0.0),
+                    dict(params=matrix_params, lr=matrix_lr, weight_decay=weight_decay),
+                ],
                 betas=adam_betas,
-                weight_decay=weight_decay,
             )
             for group in optimizer.param_groups:
                 group["initial_lr"] = group["lr"]
